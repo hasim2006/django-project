@@ -1,0 +1,14 @@
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/db.sqlite3
+backend/private_uploads/
+backend/staticfiles/
+backend/.env
+Django_Projects-master/node_modules/
+Django_Projects-master/build/
+Django_Projects-master/.env
+**/__pycache__/
+*.pyc
+.git/

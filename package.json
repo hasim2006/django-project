@@ -1,0 +1,7 @@
+{
+  "name": "ssgi-analytics-fullstack",
+  "private": true,
+  "scripts": {
+    "build": "node vercel-build.js"
+  }
+}

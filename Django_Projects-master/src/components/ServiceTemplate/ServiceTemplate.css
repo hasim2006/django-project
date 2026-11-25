@@ -1,0 +1,482 @@
+.service-template-page {
+  font-family: inherit;
+  color: var(--ink-primary);
+}
+
+.service-template-page .container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* Banner */
+.st-banner {
+  min-height: clamp(220px, 30vw, 280px);
+  background-color: #0f172a;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+}
+
+.st-banner-overlay {
+  width: 100%;
+  min-height: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.86) 0%,
+    rgba(15, 118, 110, 0.72) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 34px 18px;
+}
+
+.st-breadcrumb {
+  color: #5eead4;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.st-breadcrumb:hover {
+  text-decoration: underline;
+}
+
+.st-banner-overlay h1 {
+  margin: 0;
+  font-size: clamp(28px, 4.2vw, 42px);
+}
+
+.st-banner-overlay p {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.8vw, 18px);
+  max-width: 800px;
+}
+
+/* Intro */
+.st-intro {
+  padding: 56px 0 24px;
+  text-align: center;
+}
+
+.st-intro h2 {
+  color: var(--ink-primary);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.st-intro p {
+  max-width: 920px;
+  margin: auto;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  font-size: 16px;
+}
+
+/* Customer Outcomes */
+.st-outcomes {
+  padding: 16px 0 54px;
+}
+
+.st-outcomes-heading {
+  text-align: center;
+  color: var(--brand-primary);
+  font-size: 22px;
+  margin: 0 0 22px;
+}
+
+.st-outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.st-outcome-card {
+  background: var(--bg-tint);
+  border-radius: 12px;
+  padding: 20px;
+  border-left: 4px solid var(--brand-primary);
+}
+
+.st-outcome-card h4 {
+  margin: 0 0 8px;
+  color: var(--ink-primary);
+  font-size: 17px;
+}
+
+.st-outcome-card p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* Titles */
+.st-section-title {
+  text-align: center;
+  color: var(--ink-primary);
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+.st-section-subtitle {
+  text-align: center;
+  color: var(--ink-secondary);
+  margin-bottom: 35px;
+}
+
+/* Offerings */
+.st-offerings {
+  background: var(--bg-slate-soft);
+  padding: 60px 0;
+}
+
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.st-card {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--brand-primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.st-card-link {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.st-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.st-card h3 {
+  margin-top: 0;
+  color: var(--brand-primary);
+}
+
+.st-card p {
+  margin-bottom: 0;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.st-card-more {
+  margin-top: 16px;
+  color: var(--brand-primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Why + CTA */
+.st-why {
+  padding: 60px 0;
+}
+
+.st-why-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.st-why-box h2 {
+  color: var(--ink-primary);
+  margin-top: 0;
+}
+
+.st-why-box ul {
+  padding-left: 0;
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-why-box li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.st-check-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--bg-tint);
+  color: var(--brand-primary);
+  border: 1px solid #99f6e4;
+  margin-top: 1px;
+}
+
+/* CTA */
+.st-cta {
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  color: white;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.st-cta h3 {
+  margin-top: 0;
+}
+
+.st-cta p {
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.st-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 20px;
+  background: white;
+  color: var(--brand-primary-dark);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+/* Interactive Inline Process */
+.st-process {
+  padding: 60px 0;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.st-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.st-process-card {
+  background: var(--bg-canvas);
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  border-left: 5px solid #cbd5e1;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.st-process-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.st-process-card.active {
+  background: var(--bg-tint);
+  border-color: var(--brand-primary);
+  border-left-color: var(--brand-primary);
+}
+
+.st-process-card h3 {
+  margin: 0 0 8px;
+  color: var(--ink-primary);
+  font-size: 16px;
+}
+
+.st-process-card.active h3 {
+  color: var(--brand-primary);
+}
+
+.st-process-card p {
+  margin: 0 0 12px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.st-process-cue {
+  margin-top: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.st-process-detail {
+  margin-top: 22px;
+  background: var(--bg-canvas);
+  border: 1px solid #99f6e4;
+  border-top: 4px solid var(--brand-primary);
+  border-radius: 14px;
+  padding: 26px;
+}
+
+.st-process-detail-header {
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 14px;
+}
+
+.st-phase-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  background: var(--bg-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.st-process-detail-header h3 {
+  margin: 0 0 6px;
+  color: var(--ink-primary);
+  font-size: 21px;
+}
+
+.st-process-detail-header p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.st-process-detail-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+}
+
+.st-phase-block h4 {
+  margin: 0 0 10px;
+  color: var(--brand-primary);
+  font-size: 15.5px;
+}
+
+.st-phase-subheading {
+  margin-top: 16px !important;
+}
+
+.st-phase-block ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.st-phase-block li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  font-size: 14.5px;
+}
+
+.st-phase-block li svg {
+  color: var(--brand-primary);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.st-phase-block p {
+  margin: 0;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  font-size: 14.5px;
+}
+
+/* Other Services Pill Strip */
+.st-other-services {
+  background: var(--bg-slate-soft);
+  padding: 42px 0;
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.st-other-services h3 {
+  margin: 0 0 18px;
+  color: var(--ink-primary);
+}
+
+.st-service-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.st-service-pill {
+  background: white;
+  color: var(--brand-primary);
+  border: 1px solid #99f6e4;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.st-service-pill:hover {
+  background: var(--brand-primary);
+  color: white;
+  border-color: var(--brand-primary);
+}
+
+@media (max-width: 1024px) {
+  .st-outcomes-grid,
+  .st-grid,
+  .st-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .st-why-box,
+  .st-process-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .st-outcomes-grid,
+  .st-grid,
+  .st-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .st-intro h2,
+  .st-section-title {
+    font-size: 25px;
+  }
+
+  .st-process,
+  .st-offerings,
+  .st-why {
+    padding: 44px 0;
+  }
+
+  .st-process-detail {
+    padding: 20px 16px;
+  }
+}

@@ -1,0 +1,60 @@
+.thankyou-page {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 16px;
+  font-family: inherit;
+  background: var(--bg-canvas);
+}
+
+.thankyou-box {
+  background: white;
+  padding: clamp(24px, 5vw, 42px);
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--brand-primary);
+  text-align: center;
+  max-width: 550px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+}
+
+.thankyou-icon {
+  font-size: 46px;
+  color: var(--brand-primary);
+  margin-bottom: 12px;
+}
+
+.thankyou-box h1 {
+  color: var(--ink-primary);
+  margin: 0 0 12px;
+}
+
+.thankyou-box p {
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.thankyou-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.thankyou-actions .btn {
+  background: var(--brand-primary);
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  font-weight: 700;
+}
+
+.thankyou-actions .btn.outline {
+  background: white;
+  border: 2px solid var(--brand-primary);
+  color: var(--brand-primary);
+}

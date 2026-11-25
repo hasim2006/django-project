@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ssgi_db
+      POSTGRES_USER: ssgi_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ssgi_local_dev_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ssgi_user -d ssgi_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DJANGO_DEBUG: "False"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-this-in-production-to-a-64-char-random-string}
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,backend"
+      DATABASE_URL: "postgres://ssgi_user:${POSTGRES_PASSWORD:-ssgi_local_dev_password}@postgres:5432/ssgi_db"
+      REDIS_URL: "redis://redis:6379/1"
+      CORS_ALLOWED_ORIGINS: "http://localhost,http://localhost:3000"
+      CSRF_TRUSTED_ORIGINS: "http://localhost,http://localhost:3000"
+    volumes:
+      - private_uploads:/app/private_uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./Django_Projects-master
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  postgres_data:
+  redis_data:
+  private_uploads:
