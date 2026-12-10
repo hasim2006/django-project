@@ -1,19 +1,25 @@
 import os
+import secrets
+import sys
 import tempfile
 from pathlib import Path
 import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 IS_VERCEL = os.environ.get("VERCEL") == "1" or bool(os.environ.get("VERCEL_ENV"))
+IS_PYTEST = "pytest" in sys.modules
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in ("1", "true", "yes")
-SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    "dev-only-ssgi-analytics-secret-key-change-in-production-7f9a2b8e",
-)
+DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() in ("1", "true", "yes")
+_env_secret = os.environ.get("DJANGO_SECRET_KEY", "").strip()
+_PLACEHOLDER_PREFIXES = ("dev-only-", "change-this-", "replace-with-")
 
-if not DEBUG and SECRET_KEY.startswith("dev-only-"):
-    raise RuntimeError("DJANGO_SECRET_KEY must be set via environment in production.")
+if not DEBUG and not IS_PYTEST:
+    if len(_env_secret) < 32 or _env_secret.startswith(_PLACEHOLDER_PREFIXES):
+        raise RuntimeError(
+            "DJANGO_SECRET_KEY (>= 32 non-placeholder chars) must be set via environment when DJANGO_DEBUG is False."
+        )
+
+SECRET_KEY = _env_secret or f"ephemeral-{secrets.token_urlsafe(48)}"
 
 ALLOWED_HOSTS = [
     h.strip()
@@ -160,14 +166,14 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Transport, Session & Cookie Hardening
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = (not DEBUG) and (not IS_PYTEST)
 SESSION_COOKIE_AGE = 60 * 60 * 8  # 8 hours
 
 CSRF_COOKIE_HTTPONLY = False  # Readable by React SPA for X-CSRFToken header
 CSRF_COOKIE_SAMESITE = "Lax"
-CSRF_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = (not DEBUG) and (not IS_PYTEST)
 
-if not DEBUG:
+if not DEBUG and not IS_PYTEST:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT", "True").lower() == "true"
     SECURE_HSTS_SECONDS = 31536000
@@ -181,7 +187,7 @@ CORS_ALLOWED_ORIGINS = [
     o.strip()
     for o in os.environ.get(
         "CORS_ALLOWED_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:3000,http://172.16.0.122:3000",
+        "http://localhost:3000,http://127.0.0.1:3000",
     ).split(",")
     if o.strip()
 ]
@@ -191,7 +197,7 @@ CSRF_TRUSTED_ORIGINS = [
     o.strip()
     for o in os.environ.get(
         "CSRF_TRUSTED_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:3000,http://172.16.0.122:3000",
+        "http://localhost:3000,http://127.0.0.1:3000",
     ).split(",")
     if o.strip()
 ]
