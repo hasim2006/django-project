@@ -20,7 +20,7 @@ jobs:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: Django_Projects-master/package-lock.json
-      - run: npm ci
+      - run: npm ci --legacy-peer-deps
       - run: CI=true npm test -- --watchAll=false
       - run: npm run build
 
@@ -51,3 +51,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build
+        env:
+          DJANGO_SECRET_KEY: "ci-build-only-ephemeral-key-not-for-prod-123456"
+          POSTGRES_PASSWORD: "ci-build-only-postgres-password"
