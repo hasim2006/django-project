@@ -4,7 +4,7 @@ Web platform for **SSGI Analytics**, built with a React frontend (`Django_Projec
 
 ## Live Site
 
-- Add your deployed site URL here once live (for example, in the GitHub repository **About** section as well).
+- [https://ssgianalytics.com/](https://ssgianalytics.com/)
 
 ## Project Structure
 
