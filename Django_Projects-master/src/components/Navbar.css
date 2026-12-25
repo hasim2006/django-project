@@ -1,9 +1,9 @@
 .nav {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
+  background: rgba(17, 17, 19, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-  padding: 10px clamp(16px, 3.5vw, 40px);
+  padding: 10px clamp(16px, 3.5vw, 44px);
   width: 100%;
   box-sizing: border-box;
   display: flex;
@@ -26,9 +26,9 @@
   display: none;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-canvas);
+  background: var(--bg-surface);
   color: var(--ink-primary);
   align-items: center;
   justify-content: center;
@@ -38,34 +38,36 @@
 }
 
 .mobile-menu-btn:hover {
-  background: var(--bg-tint);
+  background: var(--bg-surface-2);
   border-color: var(--brand-primary);
-  color: var(--brand-primary);
+  color: var(--brand-primary-light);
 }
 
 .logo-link {
   text-decoration: none;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
 }
 
 .logo {
   color: var(--ink-primary);
   margin: 0;
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.9vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   white-space: nowrap;
-  transition: color 0.25s ease, transform 0.25s ease;
+  transition: color 0.22s ease;
 }
 
 .logo-link:hover .logo {
-  color: var(--brand-primary);
-  transform: translateY(-1px);
+  color: var(--brand-primary-light);
 }
 
 .links {
   display: flex;
-  gap: clamp(4px, 0.85vw, 10px);
+  gap: clamp(4px, 0.8vw, 10px);
   align-items: center;
   margin-left: auto;
 }
@@ -75,72 +77,43 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--ink-primary);
-  font-size: clamp(15px, 1.1vw, 16.5px);
-  font-weight: 600;
+  color: var(--ink-secondary);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  padding: 7px 12px;
-  border-radius: 9px;
-  transition:
-    color 0.24s ease,
-    background-color 0.24s ease,
-    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.24s ease;
-}
-
-.link:not(.nav-portal-link)::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 3px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-primary), #14b8a6);
-  transform: scaleX(0);
-  transform-origin: center;
-  opacity: 0;
-  transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .link:not(.nav-portal-link):hover,
 .link:not(.nav-portal-link):focus-visible,
 .link:not(.nav-portal-link).active {
-  color: var(--brand-primary);
-  background-color: rgba(15, 118, 110, 0.08);
-  transform: translateY(-2px);
-}
-
-.link:not(.nav-portal-link):hover::after,
-.link:not(.nav-portal-link):focus-visible::after,
-.link:not(.nav-portal-link).active::after {
-  transform: scaleX(1);
-  opacity: 1;
+  color: var(--ink-primary);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .nav-portal-link {
-  background: var(--bg-tint);
-  color: var(--brand-primary);
-  border: 1px solid #99f6e4;
-  padding: 6px 14px;
-  margin-left: 4px;
-  border-radius: 999px;
-  font-size: clamp(14px, 1vw, 15.5px);
-  font-weight: 700;
+  background: var(--btn-light-bg);
+  color: var(--btn-light-ink);
+  border: 1px solid transparent;
+  padding: 7px 15px;
+  margin-left: 6px;
+  border-radius: 3px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-portal-link:hover,
 .nav-portal-link.active {
   background: var(--brand-primary);
   color: #ffffff;
-  border-color: var(--brand-primary);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24);
+  transform: translateY(-1px);
 }
 
 .dropdown {
@@ -150,12 +123,12 @@
 .dropdown-title {
   background: transparent;
   border: none;
-  font-family: inherit;
+  font-family: var(--font-display);
 }
 
 .nav-chevron {
-  font-size: 16px;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 15px;
+  transition: transform 0.24s ease;
 }
 
 .dropdown.open .nav-chevron {
@@ -166,20 +139,22 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(10px) scale(0.98);
+  transform: translateY(8px) scale(0.98);
   position: absolute;
-  top: calc(100% + 4px);
+  top: calc(100% + 6px);
   left: 0;
   width: 256px;
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+  background: rgba(15, 16, 22, 0.8);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.65);
   overflow: hidden;
   z-index: 1050;
   transition:
-    opacity 0.22s ease,
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0.22s ease;
 }
 
@@ -192,72 +167,71 @@
 
 .dropdown-item {
   display: block;
-  padding: 12px 16px;
-  border-left: 3px solid transparent;
+  padding: 11px 16px;
+  border-left: 2px solid transparent;
   text-decoration: none;
-  color: var(--ink-primary);
-  font-size: 15.5px;
-  font-weight: 600;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 500;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    padding-left 0.22s ease,
-    border-left-color 0.2s ease;
+    background-color 0.18s ease,
+    color 0.18s ease,
+    padding-left 0.18s ease,
+    border-left-color 0.18s ease;
 }
 
 .dropdown-item:hover {
-  background: var(--bg-tint);
-  color: var(--brand-primary);
-  padding-left: 22px;
+  background: rgba(23, 95, 255, 0.12);
+  color: var(--ink-primary);
+  padding-left: 20px;
   border-left-color: var(--brand-primary);
 }
 
 .social-icons {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  margin-left: 10px;
+  margin-left: 8px;
   position: relative;
   z-index: 2;
   flex-shrink: 0;
 }
 
 .social-link {
-  width: 36px;
-  height: 36px;
-  background: var(--bg-tint);
-  color: var(--brand-primary);
-  border: 1px solid #99f6e4;
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 4px;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.22s ease,
-    color 0.22s ease,
-    box-shadow 0.22s ease;
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .social-link:hover {
-  transform: translateY(-2px) scale(1.08);
+  transform: translateY(-1px);
   background: var(--brand-primary);
   color: #ffffff;
   border-color: var(--brand-primary);
-  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
 }
 
 @media (max-width: 1140px) {
   .links {
-    gap: 4px;
+    gap: 2px;
   }
 
   .link {
-    font-size: 15px;
-    padding: 6px 9px;
+    font-size: 14px;
+    padding: 7px 9px;
   }
 }
 
@@ -296,13 +270,16 @@
     align-items: stretch;
     gap: 4px;
     margin-left: 0;
-    margin-top: 4px;
+    margin-top: 6px;
     padding-top: 10px;
     border-top: 1px solid var(--border-subtle);
   }
 
   .links.open {
     display: flex;
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .link,
@@ -312,16 +289,8 @@
     justify-content: space-between;
     width: 100%;
     padding: 12px 12px;
-    border-radius: 10px;
-    font-size: 17px;
-  }
-
-  .link:not(.nav-portal-link)::after {
-    display: none;
-  }
-
-  .link:not(.nav-portal-link):hover {
-    transform: translateX(4px);
+    border-radius: 6px;
+    font-size: 16px;
   }
 
   .nav-portal-link {
@@ -350,7 +319,7 @@
 
   .dropdown-item {
     padding: 11px 16px;
-    font-size: 15.5px;
+    font-size: 15px;
   }
 }
 
@@ -361,7 +330,7 @@
   }
 
   .logo {
-    font-size: clamp(17px, 4.6vw, 20px);
+    font-size: clamp(16.5px, 4.5vw, 19px);
   }
 
   .nav-right-controls {
