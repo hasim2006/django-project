@@ -23,7 +23,6 @@ export default function Footer() {
           <Link to="/domains">Domains</Link>
           <Link to="/careers">Careers</Link>
           <Link to="/contact#send-message">Contact</Link>
-          <Link to="/portal">Portal</Link>
         </div>
 
         <div className="footer-social">
