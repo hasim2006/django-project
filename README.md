@@ -1,51 +1,60 @@
-# SSGI Analytics — Full-Stack Web Platform
+# SSGI Analytics
 
-Enterprise web platform for **SSGI Analytics** featuring a mobile-responsive React SPA frontend and a security-hardened Django REST Framework backend.
+Web platform for **SSGI Analytics**, built with a React frontend (`Django_Projects-master/`) and a Django REST Framework backend (`backend/`). It covers company pages, service and offering breakdowns, industry domains, a careers portal with PDF resume handling, a contact workflow, a support chat widget, and client reviews.
 
----
+## Live Site
 
-## Project Structure (Domain-Separated)
+- Add your deployed site URL here once live (for example, in the GitHub repository **About** section as well).
+
+## Project Structure
 
 ```text
-Django_Project/
-├── backend/                          # Django REST API & Auth domain
-│   ├── api/                          # Models, Pydantic schemas, RBAC views, cache utils, tests, management commands
-│   ├── ssgi_backend/                 # Settings, middleware (correlation ID + security headers), URLs, WSGI
-│   ├── Dockerfile                    # Non-root Gunicorn backend container
-│   ├── .env.example                  # Template environment variables (no real secrets)
-│   └── pytest.ini / requirements*.txt
-│
-├── Django_Projects-master/           # React Frontend SPA domain
-│   ├── public/                       # HTML shell, manifest, robots, icons
+django-project/
+├── Django_Projects-master/     # React frontend (SPA)
+│   ├── public/                 # index.html, manifest, robots.txt, .htaccess
 │   └── src/
-│       ├── components/               # Shared UI components (Navbar, Footer, ChatWidget, ReviewsSection, ServiceTemplate)
-│       ├── config/                   # API client config & site contact metadata
-│       ├── data/                     # Domain catalogs (services, careers, chatbot knowledge)
-│       ├── images/                   # Brand photography & animated hero video reels (`slides/`)
-│       ├── pages/                    # Route pages + domain-specific folders under `pages/services/`
-│       ├── styles/                   # CSS theme tokens
-│       └── utils/                    # Media fallback utilities
-│
-├── .github/workflows/ci-cd.yml       # Automated frontend, backend, and container CI pipeline
-├── docker-compose.yml                # Multi-container orchestration (PostgreSQL, Redis, Django, Nginx/React)
-└── vercel.json / vercel_entry.py     # Vercel full-stack deployment configuration
+│       ├── components/         # Navbar, Footer, ChatWidget, CookieBanner, ReviewsSection, ServiceTemplate
+│       ├── config/             # Site metadata and form endpoints (siteConfig.js)
+│       ├── data/               # Services catalog, careers data, chatbot knowledge
+│       ├── images/             # Banners and hero slide media (slides/)
+│       ├── pages/              # Home, About, ServicesList, OfferingDetail, Domains, Careers, Contact, ThankYou
+│       ├── styles/             # Theme variables and scroll animations
+│       └── utils/              # Static form delivery, scroll reveal hook, image fallbacks
+├── backend/                    # Django REST API & auth
+│   ├── api/                    # Models, validation schemas, views, cache helpers, tests
+│   └── ssgi_backend/           # Settings, middleware, URLs, WSGI
+├── .github/workflows/          # CI workflow (frontend, backend, container checks)
+├── docker-compose.yml          # Local multi-container setup
+└── vercel.json                 # Deployment config
 ```
 
----
+## Features
 
-## Key Security & Architecture Controls
+- **Frontend (React 19, React Router, Swiper):** Responsive layout with hero video/image slides, domain-specific service pages, scroll reveal animations, cookie preferences banner, interactive support chat widget, and client feedback stored in `localStorage`.
+- **Static Form Delivery:** Contact and career application forms support Web3Forms or Formspree via environment variables, with a `mailto:` fallback when no endpoint key is configured.
+- **Backend (Django REST Framework):** Session + CSRF protection, role-based access checks, Pydantic schema validation, PDF magic-byte and size checks for resumes, rate limiting, and `/healthz` + `/ready` endpoints.
+- **Hosting Ready:** Includes `public/.htaccess` with SPA routing fallback and security headers (CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options`) for static hosting alongside Docker and Vercel configs.
 
-- **Server-Side RBAC & BOLA/IDOR Defense:** Strict session + CSRF enforcement (`SameSite=Lax`, `HttpOnly` session cookies, session key rotation on login/registration), staff vs superuser privilege checks, and ownership enforcement on user applications.
-- **Input Validation & Safe File Uploads:** Pydantic v2 schema validation across API endpoints, PDF resume magic-byte verification (`%PDF`), 5 MB size caps, and randomized UUID storage keys outside the web root.
-- **Caching & Resiliency:** Cache-Aside pattern with stampede mutex lock (`LocMemCache` locally, Redis in production via `REDIS_URL`), rate limiting on write/auth routes, structured JSON logging with `X-Request-ID` correlation headers, plus `/healthz` and `/ready` probes.
+## Getting Started
 
----
+Copy `.env.example` to `.env` before running either app locally. Never commit real `.env` files, databases, or credentials.
 
-## Local Development Setup
+### Frontend
 
-> Never commit real `.env` files, databases (`db.sqlite3`), or admin credentials. Copy `.env.example` locally before starting services.
+```bash
+cd Django_Projects-master
+cp .env.example .env
+npm ci --legacy-peer-deps
+npm start
+```
 
-### 1. Backend (Django)
+Optional frontend environment variables in `Django_Projects-master/.env`:
+
+- `REACT_APP_WEB3FORMS_KEY` — Web3Forms access key for contact/career emails
+- `REACT_APP_FORMSPREE_ENDPOINT` — Formspree endpoint for contact submissions
+- `REACT_APP_CAREERS_FORMSPREE_ENDPOINT` — Formspree endpoint supporting PDF resume uploads
+
+### Backend
 
 ```bash
 cd backend
@@ -57,26 +66,19 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-To bootstrap a local administrator account cleanly via environment variables without storing credentials in code:
+## Testing & Build
 
 ```bash
-# Supply DJANGO_ADMIN_USERNAME, DJANGO_ADMIN_EMAIL, DJANGO_ADMIN_PASSWORD in your local .env or shell
-python manage.py ensure_admin
-```
-
-### 2. Frontend (React)
-
-```bash
+# Frontend
 cd Django_Projects-master
-cp .env.example .env
-npm ci
-npm start
+CI=true npm test -- --watchAll=false
+npm run build
+
+# Backend
+cd backend
+pytest -v
 ```
 
----
+## Security & License
 
-## Verification
-
-- **Backend tests:** `cd backend && pytest -v`
-- **Frontend tests:** `cd Django_Projects-master && CI=true npm test -- --watchAll=false`
-- **Production build:** `cd Django_Projects-master && npm run build`
+Security policy details are in [SECURITY.md](SECURITY.md). Released under the [MIT License](LICENSE).
