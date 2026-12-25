@@ -22,8 +22,19 @@ const DOMAINS_LIST = [
   "IT & Software",
 ];
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function includesAny(text, keywords) {
-  return keywords.some((kw) => text.includes(kw));
+  return keywords.some((kw) => {
+    const trimmed = kw.trim();
+    if (!trimmed) return false;
+    if (trimmed.includes(" ") || trimmed.includes("/") || trimmed.includes("-")) {
+      return text.includes(trimmed);
+    }
+    return new RegExp(`\\b${escapeRegex(trimmed)}\\b`, "i").test(text);
+  });
 }
 
 function formatServiceResponse(serviceKey) {
@@ -78,6 +89,36 @@ export function getChatbotReply(rawQuery) {
         };
       }
     }
+  }
+
+  // 1b. Security, privacy, cookies, compliance
+  if (
+    includesAny(query, [
+      "security",
+      "secure",
+      "hack",
+      "privacy",
+      "rbac",
+      "encryption",
+      "csrf",
+      "cookie",
+      "cookies",
+      "protection",
+      "safe",
+    ])
+  ) {
+    return {
+      text:
+        `${SITE_INFO.companyName} is engineered with strict client & transport security headers:\n` +
+        `• HSTS TLS transport, Content-Security-Policy & X-Frame-Options: DENY\n` +
+        `• Strict input validation across contact & career forms\n` +
+        `• Zero third-party tracking scripts and GDPR-friendly cookie consent`,
+      links: [
+        { label: "Explore All Services", to: "/services" },
+        { label: "Send Security / Project Inquiry", to: "/contact#send-message" },
+      ],
+      followUps: ["What services do you offer?", "Helpline & office address"],
+    };
   }
 
   // 2. Helpline, contact, office address, pricing/quote
@@ -139,7 +180,7 @@ export function getChatbotReply(rawQuery) {
       "tableau",
       "dashboard",
       "kpi",
-      "bi ",
+      "bi",
       "predictive",
       "governance",
     ])
@@ -275,12 +316,15 @@ export function getChatbotReply(rawQuery) {
     };
   }
 
-  // 7. Client / Candidate Portal & Login
+  // 7. Inquiries & Career Applications
   if (includesAny(query, ["auth", "login", "sign in", "register", "portal", "account"])) {
     return {
       text:
-        `You can sign in or create an account in the ${SITE_INFO.companyName} Client & Candidate Portal to track your submitted job applications securely.`,
-      links: [{ label: "Open Client & Candidate Portal", to: "/portal" }],
+        `You can reach the ${SITE_INFO.companyName} engineering team directly through our Contact page or browse open roles on our Careers page.`,
+      links: [
+        { label: "Send Us a Message", to: "/contact#send-message" },
+        { label: "View Careers", to: "/careers" },
+      ],
       followUps: ["What services do you offer?", "Helpline & office address"],
     };
   }
