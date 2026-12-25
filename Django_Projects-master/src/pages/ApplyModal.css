@@ -4,7 +4,8 @@
   left: 0;
   height: 100dvh;
   width: 100%;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(5, 7, 12, 0.8);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,15 +16,17 @@
 }
 
 .modal-box {
-  background: white;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
   width: 520px;
   max-width: 100%;
   max-height: calc(100dvh - 24px);
   overflow-y: auto;
-  border-radius: 14px;
-  border-top: 4px solid var(--brand-primary);
-  padding: 20px;
-  box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  border-top: 3px solid var(--brand-primary);
+  padding: 22px;
+  box-shadow: var(--shadow-md);
 }
 
 .modal-header {
@@ -39,17 +42,22 @@
 }
 
 .close-btn {
-  background: var(--bg-slate-soft);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--ink-primary);
   border: 1px solid var(--border-subtle);
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
   cursor: pointer;
+}
+
+.close-btn:hover {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
 }
 
 .apply-form {
@@ -60,27 +68,35 @@
 }
 
 .apply-error {
-  background: #fff1f2;
-  border: 1px solid #fecdd3;
-  color: #be123c;
+  background: rgba(190, 18, 60, 0.16);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: #fda4af;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 14px;
 }
 
 .resume-label {
-  font-weight: 700;
-  color: var(--brand-primary);
-  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-primary-light);
+  font-size: 13.5px;
 }
 
 .apply-form input,
 .apply-form textarea {
   padding: 11px 12px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: #101014;
+  color: var(--ink-primary);
   font-size: 14px;
   font-family: inherit;
+}
+
+.apply-form input:focus,
+.apply-form textarea:focus {
+  outline: none;
+  border-color: var(--brand-primary);
 }
 
 .apply-form textarea {
@@ -90,12 +106,17 @@
 
 .apply-form button {
   padding: 13px;
-  background: var(--brand-primary);
-  color: white;
+  background: var(--btn-light-bg);
+  color: var(--btn-light-ink);
   border: none;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.apply-form button:hover:not(:disabled) {
+  background: var(--brand-primary);
+  color: #ffffff;
 }
 
 .apply-form button:disabled {

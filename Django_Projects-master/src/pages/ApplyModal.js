@@ -1,17 +1,10 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { FiX } from "react-icons/fi";
-import { API_BASE_URL, authHeaders, ensureCsrfToken } from "../config/api";
+import { isValidEmail, isValidPhone, submitStaticApplication } from "../utils/staticForms";
 import "./ApplyModal.css";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024;
-
-function isValidPhone(phone) {
-  const digits = phone.replace(/\D/g, "");
-  return digits.length >= 7 && digits.length <= 15;
-}
 
 function isPdfFile(file) {
   const lowerName = file.name ? file.name.toLowerCase() : "";
@@ -88,7 +81,7 @@ export default function ApplyModal({ job, onClose }) {
     if (formData.full_name.trim().length < 2) {
       return "Please enter your full name (at least 2 characters).";
     }
-    if (!EMAIL_REGEX.test(formData.email.trim())) {
+    if (!isValidEmail(formData.email)) {
       return "Please enter a valid email address.";
     }
     if (!isValidPhone(formData.phone.trim())) {
@@ -120,41 +113,34 @@ export default function ApplyModal({ job, onClose }) {
     setErrorMsg("");
 
     try {
-      await ensureCsrfToken();
-      const data = new FormData();
-      data.append("job_title", formData.job_title);
-      data.append("job_code", formData.job_code);
-      data.append("full_name", formData.full_name.trim());
-      data.append("email", formData.email.trim());
-      data.append("phone", formData.phone.trim());
-      if (formData.experience_years !== "") {
-        data.append("experience_years", formData.experience_years.trim());
-      }
-      if (formData.current_location.trim()) {
-        data.append("current_location", formData.current_location.trim());
-      }
-      if (formData.message.trim()) {
-        data.append("message", formData.message.trim());
-      }
-      data.append("resume", resumeFile);
-
-      await axios.post(`${API_BASE_URL}/api/apply/`, data, {
-        withCredentials: true,
-        headers: authHeaders(),
+      const result = await submitStaticApplication({
+        jobTitle: formData.job_title,
+        jobCode: formData.job_code,
+        fullName: formData.full_name,
+        email: formData.email,
+        phone: formData.phone,
+        experienceYears: formData.experience_years,
+        currentLocation: formData.current_location,
+        message: formData.message,
+        resumeFile,
       });
 
       onClose();
-      navigate("/thank-you");
+      navigate("/thank-you", {
+        state: {
+          applicantName: formData.full_name.trim(),
+          jobTitle: formData.job_title,
+          deliveredBy: result.deliveredBy,
+          mailtoHref: result.mailtoHref || "",
+          resumeName: result.resumeName || "",
+        },
+      });
     } catch (err) {
-      if (err.response && err.response.status >= 400 && err.response.status < 500) {
-        setErrorMsg(
-          err.response.data?.error || "Please check your application details and try again."
-        );
-      } else {
-        setErrorMsg(
-          "Unable to submit application right now. Please make sure the Django backend server is running and try again."
-        );
-      }
+      setErrorMsg(
+        err.response?.data?.message ||
+          err.message ||
+          "Unable to submit application right now. Please try again or email info@ssgianalytics.com."
+      );
     } finally {
       setIsSubmitting(false);
     }
