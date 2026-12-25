@@ -1,7 +1,15 @@
 import { Link } from "react-router-dom";
 import aboutBanner from "../images/about-banner.jpg";
 import { applyFallbackImage } from "../utils/imageFallback";
+import { useScrollReveal } from "../utils/useScrollReveal";
 import "./About.css";
+
+const ABOUT_REAL_PHOTOS = {
+  teamCollab:
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85",
+  commitmentConsulting:
+    "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=85",
+};
 
 const keyHighlights = [
   "Cut repetitive manual work with end-to-end process automation",
@@ -94,14 +102,17 @@ const serviceFields = [
 ];
 
 export default function About() {
+  useScrollReveal([]);
   return (
     <div className="about-page">
       {/* Banner */}
-      <section
-        className="about-banner"
-        style={{ backgroundImage: `url(${aboutBanner})` }}
-      >
-        <div className="about-banner-overlay">
+      <section className="about-banner">
+        <div
+          className="about-banner-bg"
+          style={{ backgroundImage: `url(${aboutBanner})` }}
+          aria-hidden="true"
+        />
+        <div className="about-banner-overlay hero-blur-enter">
           <h1>About SSGI Analytics</h1>
           <p>
             Helping enterprises automate workflows, gain real-time data
@@ -142,8 +153,8 @@ export default function About() {
 
         <div className="about-right">
           <img
-            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&fm=webp&q=75"
-            alt="SSGI Analytics consulting and engineering team collaborating"
+            src={ABOUT_REAL_PHOTOS.teamCollab}
+            alt="SSGI Analytics engineering command studio"
             loading="lazy"
             onError={applyFallbackImage}
           />
@@ -201,8 +212,8 @@ export default function About() {
       <section className="mission-section container">
         <div className="mission-left">
           <img
-            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&fm=webp&q=75"
-            alt="SSGI Analytics client strategy and architecture planning"
+            src={ABOUT_REAL_PHOTOS.commitmentConsulting}
+            alt="SSGI Analytics modular enterprise system architecture"
             loading="lazy"
             onError={applyFallbackImage}
           />
