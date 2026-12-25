@@ -9,11 +9,11 @@
 }
 
 .thankyou-box {
-  background: white;
-  padding: clamp(24px, 5vw, 42px);
-  border-radius: 16px;
+  background: var(--bg-surface);
+  padding: clamp(24px, 5vw, 44px);
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  border-top: 4px solid var(--brand-primary);
+  border-top: 3px solid var(--brand-primary);
   text-align: center;
   max-width: 550px;
   width: 100%;
@@ -22,7 +22,7 @@
 
 .thankyou-icon {
   font-size: 46px;
-  color: var(--brand-primary);
+  color: var(--brand-cyan);
   margin-bottom: 12px;
 }
 
@@ -45,16 +45,25 @@
 }
 
 .thankyou-actions .btn {
-  background: var(--brand-primary);
+  background: var(--btn-light-bg);
   padding: 12px 20px;
-  border-radius: 8px;
+  border-radius: 4px;
   text-decoration: none;
-  color: white;
-  font-weight: 700;
+  color: var(--btn-light-ink);
+  font-weight: 600;
+}
+
+.thankyou-actions .btn:hover {
+  background: var(--brand-primary);
+  color: #ffffff;
 }
 
 .thankyou-actions .btn.outline {
-  background: white;
-  border: 2px solid var(--brand-primary);
-  color: var(--brand-primary);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.thankyou-actions .btn.outline:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
