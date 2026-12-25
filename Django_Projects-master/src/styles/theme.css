@@ -1,19 +1,49 @@
 :root {
-  --bg-canvas: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-tint: #f0fdfa;
-  --bg-slate-soft: #f1f5f9;
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #64748b;
-  --brand-primary: #0f766e;
-  --brand-primary-dark: #115e59;
-  --brand-primary-light: #ccfbf1;
-  --brand-accent: #b45309;
-  --brand-accent-soft: #fef3c7;
-  --border-subtle: #e2e8f0;
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.09);
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* Obsidian Dark Surfaces */
+  --bg-canvas: #111113;
+  --bg-surface: #17171b;
+  --bg-surface-2: #1e1e24;
+  --bg-tint: rgba(23, 95, 255, 0.12);
+  --bg-tint-teal: rgba(45, 212, 191, 0.1);
+  --bg-slate-soft: #141418;
+
+  /* Editorial Warm-White & Ivory Alternating Surfaces (Deccan-inspired light rhythm) */
+  --bg-ivory: #f6f3f0;
+  --bg-white: #fdfdfd;
+  --bg-white-card: #ffffff;
+  --bg-light-subtle: #eeebe6;
+  --ink-dark: #0a0a0c;
+  --ink-dark-secondary: #3f3f46;
+  --ink-dark-muted: #64646f;
+  --border-light: rgba(10, 10, 12, 0.11);
+  --border-light-strong: rgba(10, 10, 12, 0.24);
+  --shadow-light-sm: 0 6px 24px rgba(10, 10, 12, 0.06);
+  --shadow-light-md: 0 20px 48px rgba(10, 10, 12, 0.1);
+
+  /* Dark-Theme Ink & Brand Tokens */
+  --ink-primary: #f6f3f0;
+  --ink-secondary: #b1b0ae;
+  --ink-muted: #7b7b85;
+  --brand-primary: #175fff;
+  --brand-primary-dark: #1049cc;
+  --brand-primary-light: #60a5fa;
+  --brand-cyan: #2dd4bf;
+  --btn-light-bg: #f6f3f0;
+  --btn-light-ink: #080b14;
+  --brand-accent: #f59e0b;
+  --brand-accent-soft: rgba(245, 158, 11, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.56);
+  --shadow-glow: 0 0 38px rgba(23, 95, 255, 0.2);
+  --radius-xs: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Editorial Multi-Font System: Geometric Display + Crisp Serif Accent + Clean Body + Monospace */
+  --font-display: "Space Grotesk", "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "Instrument Serif", "Newsreader", Georgia, serif;
+  --font-body: "Inter", "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
