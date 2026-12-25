@@ -131,13 +131,6 @@ export default function Navbar() {
         >
           Contact
         </NavLink>
-        <NavLink
-          className={({ isActive }) => `link nav-portal-link ${isActive ? "active" : ""}`}
-          to="/portal"
-          onClick={closeMenus}
-        >
-          Portal
-        </NavLink>
       </div>
 
       <div className="nav-right-controls">
