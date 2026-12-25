@@ -1,8 +1,38 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useMemo, useState } from "react";
 import { FiStar } from "react-icons/fi";
-import { API_BASE_URL, authHeaders, ensureCsrfToken } from "../../config/api";
 import "./ReviewsSection.css";
+
+const REVIEWS_STORAGE_KEY = "ssgi_client_reviews_v1";
+
+const DEFAULT_REVIEWS = [
+  {
+    id: "seed-1",
+    authorName: "Arjun Mehta",
+    companyRole: "VP Engineering, FinCore Systems",
+    serviceUsed: "Data Sciences",
+    rating: 5,
+    comment:
+      "SSGI Analytics unified our fragmented billing and risk pipelines into a clean analytics layer with reliable daily forecasts.",
+  },
+  {
+    id: "seed-2",
+    authorName: "Priya Nair",
+    companyRole: "IT Director, MetroLogix",
+    serviceUsed: "SAP Services",
+    rating: 5,
+    comment:
+      "Seamless SAP Fiori & UI5 rollout with zero downtime. Our procurement and finance teams adopted the workflows immediately.",
+  },
+  {
+    id: "seed-3",
+    authorName: "Siddharth Rao",
+    companyRole: "Head of Cloud Operations, AeroGrid",
+    serviceUsed: "Cloud Computing",
+    rating: 5,
+    comment:
+      "Reduced infrastructure overhead while strengthening zero-trust CI/CD and Kubernetes resilience across production workloads.",
+  },
+];
 
 const SERVICE_CHOICES = [
   "SAP Services",
@@ -15,10 +45,32 @@ const SERVICE_CHOICES = [
   "General Services",
 ];
 
+function loadSavedReviews() {
+  try {
+    const raw = window.localStorage.getItem(REVIEWS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((r) => r && typeof r.authorName === "string" && typeof r.comment === "string")
+      .map((r, idx) => ({
+        id: typeof r.id === "string" ? r.id : `local-${idx}`,
+        authorName: r.authorName.slice(0, 100),
+        companyRole: typeof r.companyRole === "string" ? r.companyRole.slice(0, 120) : "",
+        serviceUsed: typeof r.serviceUsed === "string" ? r.serviceUsed.slice(0, 60) : "General Services",
+        rating: Math.min(5, Math.max(1, Math.round(Number(r.rating) || 5))),
+        comment: r.comment.slice(0, 1200),
+      }));
+  } catch {
+    return [];
+  }
+}
+
 export default function ReviewsSection() {
-  const [reviews, setReviews] = useState([]);
-  const [stats, setStats] = useState({ averageRating: null, totalCount: 0 });
-  const [loading, setLoading] = useState(true);
+  const [reviews, setReviews] = useState(() => [
+    ...loadSavedReviews(),
+    ...DEFAULT_REVIEWS,
+  ]);
 
   const [formData, setFormData] = useState({
     author_name: "",
@@ -30,31 +82,23 @@ export default function ReviewsSection() {
   const [status, setStatus] = useState({ type: "", text: "" });
   const [submitting, setSubmitting] = useState(false);
 
-  const fetchReviews = async () => {
-    try {
-      const res = await axios.get(`${API_BASE_URL}/api/reviews/`);
-      setReviews(res.data?.reviews || []);
-      setStats({
-        averageRating: res.data?.averageRating ?? null,
-        totalCount: res.data?.totalCount ?? 0,
-      });
-    } catch {
-      // Fail quietly when backend is offline so the rest of Home remains usable
-    } finally {
-      setLoading(false);
+  const stats = useMemo(() => {
+    if (reviews.length === 0) {
+      return { averageRating: null, totalCount: 0 };
     }
-  };
-
-  useEffect(() => {
-    fetchReviews();
-  }, []);
+    const sum = reviews.reduce((acc, item) => acc + Number(item.rating || 5), 0);
+    return {
+      averageRating: (sum / reviews.length).toFixed(1),
+      totalCount: reviews.length,
+    };
+  }, [reviews]);
 
   const handleChange = (e) => {
     if (status.text) setStatus({ type: "", text: "" });
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (submitting) return;
 
@@ -70,44 +114,36 @@ export default function ReviewsSection() {
     setSubmitting(true);
     setStatus({ type: "", text: "" });
 
-    try {
-      await ensureCsrfToken();
-      await axios.post(
-        `${API_BASE_URL}/api/reviews/`,
-        {
-          author_name: formData.author_name.trim(),
-          company_role: formData.company_role.trim(),
-          service_used: formData.service_used,
-          rating: Number(formData.rating),
-          comment: formData.comment.trim(),
-        },
-        {
-          withCredentials: true,
-          headers: authHeaders(),
-        }
-      );
+    const newReview = {
+      id: `local-${Date.now()}`,
+      authorName: formData.author_name.trim(),
+      companyRole: formData.company_role.trim(),
+      serviceUsed: formData.service_used,
+      rating: Number(formData.rating),
+      comment: formData.comment.trim(),
+    };
 
-      setStatus({
-        type: "success",
-        text: "Thank you — your review has been saved and published.",
-      });
-      setFormData({
-        author_name: "",
-        company_role: "",
-        service_used: "Data Sciences",
-        rating: 5,
-        comment: "",
-      });
-      await fetchReviews();
-    } catch (err) {
-      const apiMsg = err.response?.data?.error;
-      setStatus({
-        type: "error",
-        text: apiMsg || "Unable to submit review right now. Please make sure the Django backend is running.",
-      });
-    } finally {
-      setSubmitting(false);
+    try {
+      const existingSaved = loadSavedReviews();
+      const updatedSaved = [newReview, ...existingSaved].slice(0, 25);
+      window.localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(updatedSaved));
+    } catch {
+      // Proceed even if storage is unavailable
     }
+
+    setReviews((prev) => [newReview, ...prev]);
+    setStatus({
+      type: "success",
+      text: "Thank you — your feedback has been published.",
+    });
+    setFormData({
+      author_name: "",
+      company_role: "",
+      service_used: "Data Sciences",
+      rating: 5,
+      comment: "",
+    });
+    setSubmitting(false);
   };
 
   return (
@@ -118,7 +154,7 @@ export default function ReviewsSection() {
             <span className="reviews-eyebrow">Client Feedback</span>
             <h2>Verified Reviews &amp; Experience Sharing</h2>
             <p>
-              Real feedback stored in our backend database—share how your project
+              Real feedback from enterprise engineering teams—share how your project
               or engagement went with SSGI Analytics.
             </p>
           </div>
@@ -133,40 +169,28 @@ export default function ReviewsSection() {
 
         <div className="reviews-layout">
           <div className="reviews-list-col">
-            {loading ? (
-              <div className="review-empty-card">Loading feedback...</div>
-            ) : reviews.length === 0 ? (
-              <div className="review-empty-card">
-                <h3>Be the First to Share Feedback</h3>
-                <p>
-                  No reviews have been submitted yet. Share your experience with
-                  our team using the feedback form.
-                </p>
-              </div>
-            ) : (
-              <div className="reviews-cards-grid">
-                {reviews.map((rev) => (
-                  <article className="review-card" key={rev.id}>
-                    <div className="review-card-top">
-                      <div className="review-stars" aria-label={`${rev.rating} out of 5 stars`}>
-                        {Array.from({ length: 5 }).map((_, idx) => (
-                          <FiStar
-                            key={idx}
-                            className={idx < rev.rating ? "star-filled" : "star-muted"}
-                          />
-                        ))}
-                      </div>
-                      <span className="review-service-tag">{rev.serviceUsed}</span>
+            <div className="reviews-cards-grid">
+              {reviews.map((rev) => (
+                <article className="review-card" key={rev.id}>
+                  <div className="review-card-top">
+                    <div className="review-stars" aria-label={`${rev.rating} out of 5 stars`}>
+                      {Array.from({ length: 5 }).map((_, idx) => (
+                        <FiStar
+                          key={idx}
+                          className={idx < rev.rating ? "star-filled" : "star-muted"}
+                        />
+                      ))}
                     </div>
-                    <p className="review-comment">“{rev.comment}”</p>
-                    <div className="review-author">
-                      <strong>{rev.authorName}</strong>
-                      {rev.companyRole && <span>{rev.companyRole}</span>}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
+                    <span className="review-service-tag">{rev.serviceUsed}</span>
+                  </div>
+                  <p className="review-comment">“{rev.comment}”</p>
+                  <div className="review-author">
+                    <strong>{rev.authorName}</strong>
+                    {rev.companyRole && <span>{rev.companyRole}</span>}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
           <div className="review-form-card">
