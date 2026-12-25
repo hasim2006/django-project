@@ -1,13 +1,10 @@
 import { useState } from "react";
-import axios from "axios";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { FiMail, FiMapPin, FiMessageSquare, FiPhone } from "react-icons/fi";
-import { API_BASE_URL, authHeaders, ensureCsrfToken } from "../config/api";
 import { SITE_INFO } from "../config/siteConfig";
+import { isValidEmail, isValidPhone, submitStaticInquiry } from "../utils/staticForms";
 import contactBanner from "../images/contact-banner.jpg";
 import "./Contact.css";
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const SERVICE_OPTIONS = [
   "General Inquiry",
@@ -20,11 +17,6 @@ const SERVICE_OPTIONS = [
   "Machine Learning",
   "Careers / Partnership",
 ];
-
-function isValidPhone(phone) {
-  const digits = phone.replace(/\D/g, "");
-  return digits.length >= 7 && digits.length <= 15;
-}
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -47,7 +39,7 @@ export default function Contact() {
     if (formData.name.trim().length < 2) {
       return "Please enter your name (at least 2 characters).";
     }
-    if (!EMAIL_REGEX.test(formData.email.trim())) {
+    if (!isValidEmail(formData.email)) {
       return "Please enter a valid email address.";
     }
     if (!isValidPhone(formData.phone.trim())) {
@@ -78,25 +70,26 @@ export default function Contact() {
       : formData.serviceInterest;
 
     try {
-      await ensureCsrfToken();
-      await axios.post(
-        `${API_BASE_URL}/api/contact/`,
-        {
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          phone: formData.phone.trim(),
-          subject: effectiveSubject,
-          message: formData.message.trim(),
-        },
-        {
-          withCredentials: true,
-          headers: authHeaders(),
-        }
-      );
-      setStatus({
-        type: "success",
-        text: "Message sent successfully! Our team will respond within 1 business day.",
+      const result = await submitStaticInquiry({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: effectiveSubject,
+        message: formData.message,
       });
+
+      if (result.deliveredBy === "mailto") {
+        setStatus({
+          type: "success",
+          text: "Your inquiry is ready! Click 'Open Email App' below to send it directly to our team.",
+          mailtoHref: result.mailtoHref,
+        });
+      } else {
+        setStatus({
+          type: "success",
+          text: "Message sent successfully! Our team will respond within 1 business day.",
+        });
+      }
       setFormData({
         name: "",
         email: "",
@@ -106,17 +99,13 @@ export default function Contact() {
         message: "",
       });
     } catch (err) {
-      if (err.response && err.response.status >= 400 && err.response.status < 500) {
-        setStatus({
-          type: "error",
-          text: err.response.data?.error || "Please check your contact form details and try again.",
-        });
-      } else {
-        setStatus({
-          type: "error",
-          text: "Unable to send message right now. Please make sure the Django backend is running or call our helpline.",
-        });
-      }
+      setStatus({
+        type: "error",
+        text:
+          err.response?.data?.message ||
+          err.message ||
+          "Unable to send message right now. Please email info@ssgianalytics.com or call our helpline.",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -129,11 +118,13 @@ export default function Contact() {
   return (
     <div className="contact-page">
       {/* Custom Architectural Banner */}
-      <section
-        className="contact-banner"
-        style={{ backgroundImage: `url(${contactBanner})` }}
-      >
-        <div className="contact-banner-overlay">
+      <section className="contact-banner">
+        <div
+          className="contact-banner-bg"
+          style={{ backgroundImage: `url(${contactBanner})` }}
+          aria-hidden="true"
+        />
+        <div className="contact-banner-overlay hero-blur-enter">
           <h1>Contact SSGI Analytics</h1>
           <p>
             Talk with our engineering specialists, call our customer helpline, or
@@ -187,7 +178,7 @@ export default function Contact() {
         <div className="message-right">
           <div className="message-form-header">
             <h2>Project &amp; Support Inquiry</h2>
-            <p>All submissions are validated and persisted securely to our database.</p>
+            <p>Validated inquiries delivered straight to our engineering desk.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="contact-form" noValidate>
@@ -198,7 +189,12 @@ export default function Contact() {
                 }
                 role={status.type === "success" ? "status" : "alert"}
               >
-                {status.text}
+                <span>{status.text}</span>
+                {status.mailtoHref && (
+                  <a href={status.mailtoHref} className="contact-mailto-btn">
+                    <FiMail aria-hidden="true" /> Open Email App
+                  </a>
+                )}
               </div>
             )}
 
@@ -295,28 +291,23 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Office Info & Embedded Interactive Google Map */}
+      {/* Office Info & Direct Channels (Google Maps removed per design spec) */}
       <section className="contact-location-band">
         <div className="container">
           <div className="contact-cards">
             <div className="contact-card">
-              <span className="contact-card-badge">Head Office</span>
+              <span className="contact-card-badge">{"// "}Head Office</span>
               <h3>{SITE_INFO.officeTitle}</h3>
               <p>
                 <FiMapPin aria-hidden="true" /> {SITE_INFO.officeAddress}
               </p>
-              <a
-                href={SITE_INFO.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-card-link"
-              >
-                Open Directions in Google Maps →
-              </a>
+              <p className="contact-office-meta">
+                Support Window: {SITE_INFO.supportHours}
+              </p>
             </div>
 
             <div className="contact-card">
-              <span className="contact-card-badge">Connect &amp; Social</span>
+              <span className="contact-card-badge">{"// "}Connect &amp; Social</span>
               <h3>Email &amp; Social Profiles</h3>
               <p className="highlight">
                 <a href={SITE_INFO.emailHref} className="contact-inline-link">
@@ -345,31 +336,6 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </div>
-
-          <div className="contact-map-wrapper">
-            <div className="contact-map-header">
-              <div>
-                <h3>Visit Our Bengaluru Office</h3>
-                <p>{SITE_INFO.officeAddress}</p>
-              </div>
-              <a
-                href={SITE_INFO.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="map-external-btn"
-              >
-                View Larger Map →
-              </a>
-            </div>
-            <iframe
-              title="SSGI Analytics Bengaluru Head Office Location Map"
-              src="https://maps.google.com/maps?q=ECC%20Road,%20Whitefield,%20Bangalore%20560066&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="contact-map-frame"
-              allowFullScreen
-            />
           </div>
         </div>
       </section>
