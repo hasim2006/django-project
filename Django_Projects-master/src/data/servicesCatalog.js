@@ -1,24 +1,25 @@
 import aboutBanner from "../images/about-banner.jpg";
-import mlLocalImg from "../images/machine_learning.jpg";
-import robotLocalImg from "../images/robot.jpg";
+import heroSapImg from "../images/slides/hero-sap-crm.jpg";
+import heroIotImg from "../images/slides/hero-iot-telemetry.jpg";
+import heroEnterpriseImg from "../images/slides/hero-enterprise-core.jpg";
 
 const IMG = {
-  analytics: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  codePipeline: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  teamDashboard: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  securityNet: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  cloudGlobe: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  mlLab: "https://images.unsplash.com/photo-1507149833265-60c372daea22?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  aiNeural: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  iotCircuit: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  enterpriseMeet: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  devCollab: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  teamWork: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  strategy: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  automationLab: "https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  futureTech: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&fm=webp&q=75",
-  mlLocal: mlLocalImg,
-  robotLocal: robotLocalImg,
+  analytics: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+  codePipeline: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=85",
+  teamDashboard: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=85",
+  securityNet: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=85",
+  cloudGlobe: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85",
+  mlLab: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=85",
+  aiNeural: "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=85",
+  iotCircuit: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+  enterpriseMeet: heroSapImg,
+  devCollab: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
+  teamWork: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
+  strategy: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=85",
+  automationLab: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85",
+  futureTech: heroEnterpriseImg,
+  mlLocal: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+  robotLocal: heroIotImg,
   bannerLocal: aboutBanner,
 };
 
@@ -53,8 +54,7 @@ export const servicesCatalog = {
     title: "Data Sciences",
     subtitle:
       "Replace spreadsheet guesswork with trusted data pipelines, predictive insights, and live dashboards",
-    bannerImage:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&fm=webp&q=65",
+    bannerImage: IMG.analytics,
     introTitle: "Data Science Services by SSGI Analytics",
     introText:
       "Most organizations sit on valuable operational data locked inside silos and manual reports. We unify, clean, and model your data so leadership and frontline teams get accurate answers, early risk alerts, and clear KPI visibility in minutes instead of days.",
@@ -263,8 +263,7 @@ export const servicesCatalog = {
     title: "SAP Services",
     subtitle:
       "Modernize your SAP landscape, accelerate ERP workflows, and simplify user adoption",
-    bannerImage:
-      "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&fm=webp&q=65",
+    bannerImage: heroSapImg,
     introTitle: "SAP Consulting & Modernization by SSGI Analytics",
     introText:
       "Your ERP is the backbone of finance, supply chain, and operations. We help enterprises get faster turnaround from SAP by replacing clunky legacy screens with SAP UI5/Fiori apps, automating repetitive approvals, and integrating SAP smoothly with CRM, e-commerce, and analytics platforms.",
@@ -473,8 +472,7 @@ export const servicesCatalog = {
     title: "Salesforce",
     subtitle:
       "Turn your CRM into a revenue engine tailored to how your sales and support teams actually work",
-    bannerImage:
-      "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1400&fm=webp&q=65",
+    bannerImage: IMG.teamDashboard,
     introTitle: "Salesforce Services by SSGI Analytics",
     introText:
       "Off-the-shelf CRM setups rarely match real sales pipelines or service SLAs. We customize, integrate, and automate Salesforce across Sales Cloud, Service Cloud, and Experience Cloud so your teams spend less time updating fields and more time closing deals and helping customers.",
@@ -683,8 +681,7 @@ export const servicesCatalog = {
     title: "Internet of Things (IoT)",
     subtitle:
       "See every connected asset in real time, prevent unexpected downtime, and automate field alerts",
-    bannerImage:
-      "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=1400&fm=webp&q=65",
+    bannerImage: heroIotImg,
     introTitle: "IoT Solutions by SSGI Analytics",
     introText:
       "Physical equipment and distributed operations shouldn't be blind spots. We design end-to-end IoT platforms—connecting sensors, edge gateways, and cloud dashboards—so your operations team can monitor health live, catch anomalies early, and prevent costly unplanned downtime.",
@@ -893,8 +890,7 @@ export const servicesCatalog = {
     title: "Cloud Computing",
     subtitle:
       "Scale faster with high availability, automated deployments, and controlled cloud costs",
-    bannerImage:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&fm=webp&q=65",
+    bannerImage: IMG.cloudGlobe,
     introTitle: "Cloud & DevOps Services by SSGI Analytics",
     introText:
       "Slow deployments, unexpected server outages, and rising cloud bills directly impact customer trust and margins. We help businesses migrate cleanly to hybrid or public clouds, automate CI/CD releases, and run resilient Kubernetes infrastructure that scales with traffic.",
@@ -1103,8 +1099,7 @@ export const servicesCatalog = {
     title: "Artificial Intelligence",
     subtitle:
       "Automate high-volume business processes, document work, and customer support with practical AI",
-    bannerImage:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&fm=webp&q=65",
+    bannerImage: IMG.aiNeural,
     introTitle: "Applied AI & Process Automation by SSGI Analytics",
     introText:
       "AI shouldn't stay stuck in experimental demos—it should save your teams hours every week. We build practical AI and Robotic Process Automation (RPA) systems that handle document extraction, customer inquiries, and complex multi-step workflows reliably inside your existing tools.",
@@ -1313,8 +1308,7 @@ export const servicesCatalog = {
     title: "Machine Learning",
     subtitle:
       "Forecast demand, catch anomalies early, and personalize customer experiences with reliable ML",
-    bannerImage:
-      "https://images.unsplash.com/photo-1507149833265-60c372daea22?auto=format&fit=crop&w=1400&fm=webp&q=65",
+    bannerImage: IMG.mlLab,
     introTitle: "Machine Learning Services by SSGI Analytics",
     introText:
       "Your historical business data holds patterns that help predict demand, prevent fraud, and improve retention. We design, train, and deploy production-grade Machine Learning models built for real-world reliability—even when your historical datasets are compact.",
