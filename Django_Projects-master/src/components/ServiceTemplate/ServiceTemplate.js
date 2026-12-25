@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiCheck } from "react-icons/fi";
+import { useScrollReveal } from "../../utils/useScrollReveal";
 import "./ServiceTemplate.css";
 
 const allServiceLinks = [
@@ -67,6 +68,7 @@ export default function ServiceTemplate({
   processSteps,
 }) {
   const [activeStepIdx, setActiveStepIdx] = useState(0);
+  useScrollReveal([slug]);
   const activeStep = processSteps[activeStepIdx] || processSteps[0];
   const activeDetail =
     (activeStep && activeStep.details) ||
@@ -76,11 +78,13 @@ export default function ServiceTemplate({
   return (
     <div className="service-template-page">
       {/* Banner */}
-      <section
-        className="st-banner"
-        style={{ backgroundImage: `url(${bannerImage})` }}
-      >
-        <div className="st-banner-overlay">
+      <section className="st-banner">
+        <div
+          className="st-banner-bg"
+          style={{ backgroundImage: `url(${bannerImage})` }}
+          aria-hidden="true"
+        />
+        <div className="st-banner-overlay hero-blur-enter">
           <Link to="/services" className="st-breadcrumb">
             ← All Services
           </Link>
