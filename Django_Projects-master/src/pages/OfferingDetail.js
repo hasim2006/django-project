@@ -26,11 +26,13 @@ export default function OfferingDetail() {
   return (
     <div className="offering-detail-page">
       {/* Banner */}
-      <section
-        className="od-banner"
-        style={{ backgroundImage: `url(${service.bannerImage})` }}
-      >
-        <div className="od-banner-overlay">
+      <section className="od-banner">
+        <div
+          className="od-banner-bg"
+          style={{ backgroundImage: `url(${offering.image || service.bannerImage})` }}
+          aria-hidden="true"
+        />
+        <div className="od-banner-overlay hero-blur-enter">
           <div className="od-breadcrumb">
             <Link to="/services">All Services</Link>
             <span aria-hidden="true">/</span>
