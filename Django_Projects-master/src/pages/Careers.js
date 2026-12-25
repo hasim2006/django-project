@@ -1,11 +1,14 @@
 import { useState } from "react";
 import "./Careers.css";
+import careersBannerImg from "../images/slides/hero-enterprise-core.jpg";
 import ApplyModal from "./ApplyModal";
 import { jobsData } from "../data/careersData";
+import { useScrollReveal } from "../utils/useScrollReveal";
 
 export default function Careers() {
   const [openJobIndex, setOpenJobIndex] = useState(null);
   const [selectedJob, setSelectedJob] = useState(null);
+  useScrollReveal([]);
 
   const toggleJob = (index) => {
     setOpenJobIndex(openJobIndex === index ? null : index);
@@ -15,7 +18,12 @@ export default function Careers() {
     <div className="careers-page">
       {/* Banner */}
       <section className="careers-banner">
-        <div className="careers-banner-overlay">
+        <div
+          className="careers-banner-bg"
+          style={{ backgroundImage: `url(${careersBannerImg})` }}
+          aria-hidden="true"
+        />
+        <div className="careers-banner-overlay hero-blur-enter">
           <h1>Careers at SSGI Analytics</h1>
           <p>
             Build production AI, cloud infrastructure, and enterprise ERP
